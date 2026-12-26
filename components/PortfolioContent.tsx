@@ -147,6 +147,8 @@ const SERVICES = [
   { title: "Spatial Planning", icon: Map, description: "Efficient and human-centered spatial planning that optimizes flow, function, and experience." },
 ];
 
+import { createClient } from "@/lib/supabase/client";
+
 export function PortfolioContent({ initialSection = "home" }: { initialSection?: string }) {
   const [activeRoleIndex, setActiveRoleIndex] = useState(0);
   const [headlineText, setHeadlineText] = useState("");
@@ -154,6 +156,14 @@ export function PortfolioContent({ initialSection = "home" }: { initialSection?:
   const [introText, setIntroText] = useState("");
   const [roleReady, setRoleReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dbProjects, setDbProjects] = useState<any[]>([]);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.from("projects").select("*").then(({ data }) => {
+      setDbProjects(data || []);
+    });
+  }, []);
 
   const headline = "Hi, I'm Mordave";
   const mordaveStart = headline.indexOf("Mordave");
@@ -515,9 +525,21 @@ export function PortfolioContent({ initialSection = "home" }: { initialSection?:
         </section>
 
         <section id="projects" className="content-section" data-reveal>
-          <p className="section-kicker">03 — Projects</p>
-          <h2>Selected spatial work.</h2>
-          <p>Architectural models, 3D visualizations and built environment studies.</p>
+          <h2>Projects</h2>
+          <div className="projects-grid">
+            {dbProjects.map((project) => (
+              <Link
+                key={project.id}
+                href={`/projects/${project.slug}`}
+                className="project-card group"
+              >
+                <div className="project-img-wrap">
+                  <img src={project.cover_image} alt={project.project_title} />
+                </div>
+                <h3 className="project-title">{project.project_title}</h3>
+              </Link>
+            ))}
+          </div>
         </section>
 
         <section id="contact" className="content-section contact-section" data-reveal>
