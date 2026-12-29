@@ -1,46 +1,602 @@
 .projects-grid {
+  /* Open selector block: .projects-grid */
   display: grid;
+  /* Set display */
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  /* Set grid-template-columns */
   gap: 32px;
+  /* Set gap */
   margin-top: 32px;
+  /* Set margin-top */
 }
+
+/* Close block */
 
 .project-card {
-  display: block;
+  /* Open selector block: .project-card */
+  display: flex;
+  /* Set display */
+  flex-direction: column;
+  /* Set flex-direction */
   background: var(--surface);
+  /* Set background */
   border: 1px solid var(--border);
+  /* Set border */
   border-radius: var(--radius);
+  /* Set border-radius */
   overflow: hidden;
+  /* Set overflow */
   transition: transform 300ms cubic-bezier(.22, 1, .36, 1), border-color 300ms ease;
+  /* Set transition */
   text-decoration: none;
+  /* Set text-decoration */
 }
+
+/* Close block */
 
 .project-card:hover {
+  /* Open selector block: .project-card:hover */
   transform: translateY(-4px);
+  /* Set transform */
   border-color: rgb(var(--secondary-rgb));
+  /* Set border-color */
 }
+
+/* Close block */
 
 .project-img-wrap {
+  /* Open selector block: .project-img-wrap */
   width: 100%;
+  /* Set width */
   height: 220px;
+  /* Set height */
   overflow: hidden;
+  /* Set overflow */
 }
+
+/* Close block */
 
 .project-img-wrap img {
+  /* Open selector block: .project-img-wrap img */
   width: 100%;
+  /* Set width */
   height: 100%;
+  /* Set height */
   object-fit: cover;
+  /* Set object-fit */
   transition: transform 500ms cubic-bezier(.22, 1, .36, 1);
+  /* Set transition */
 }
+
+/* Close block */
 
 .project-card:hover .project-img-wrap img {
+  /* Open selector block: .project-card:hover .project-img-wrap img */
   transform: scale(1.04);
+  /* Set transform */
 }
 
+/* Close block */
+
 .project-title {
+  /* Open selector block: .project-title */
   padding: 20px;
+  /* Set padding */
   font-size: 20px;
+  /* Set font-size */
   font-weight: 600;
+  /* Set font-weight */
   color: var(--foreground);
+  /* Set color */
   margin: 0;
+  /* Set margin */
 }
+
+/* Close block */
+
+.project-card-body {
+  /* Open selector block: .project-card-body */
+  padding: 20px;
+  /* Set padding */
+  flex: 1;
+  /* Set flex */
+  display: flex;
+  /* Set display */
+  flex-direction: column;
+  /* Set flex-direction */
+  gap: 10px;
+  /* Set gap */
+}
+
+/* Close block */
+
+.project-card-body .project-title {
+  /* Open selector block: .project-card-body .project-title */
+  padding: 0;
+  /* Set padding */
+}
+
+/* Close block */
+
+.project-description {
+  /* Open selector block: .project-description */
+  margin: 0;
+  /* Set margin */
+  font-size: 14px;
+  /* Set font-size */
+  line-height: 1.6;
+  /* Set line-height */
+  color: color-mix(in srgb, var(--foreground) 72%, transparent);
+  /* Set color */
+  display: -webkit-box;
+  /* Set display */
+  -webkit-line-clamp: 3;
+  /* Set -webkit-line-clamp */
+  line-clamp: 3;
+  /* Standard property for compatibility */
+  -webkit-box-orient: vertical;
+  /* Set -webkit-box-orient */
+  overflow: hidden;
+  /* Set overflow */
+}
+
+/* Close block */
+
+.project-view-btn {
+  /* Open selector block: .project-view-btn */
+  display: inline-flex;
+  /* Set display */
+  align-items: center;
+  /* Set align-items */
+  justify-content: center;
+  /* Set justify-content */
+  gap: 8px;
+  /* Set gap */
+  width: fit-content;
+  /* Set width */
+  margin-top: auto;
+  /* Set margin-top */
+  padding: 8px 14px;
+  /* Set padding */
+  border-radius: 8px;
+  /* Set border-radius */
+  border: 1px solid var(--border);
+  /* Set border */
+  background: color-mix(in srgb, var(--background) 80%, rgb(var(--secondary-rgb)) 20%);
+  /* Set background */
+  color: var(--foreground);
+  /* Set color */
+  font-size: 13px;
+  /* Set font-size */
+  font-weight: 600;
+  /* Set font-weight */
+  text-decoration: none;
+  /* Set text-decoration */
+  transition: border-color 180ms ease, transform 180ms ease;
+  /* Set transition */
+}
+
+/* Close block */
+
+.project-view-btn:hover {
+  /* Open selector block: .project-view-btn:hover */
+  border-color: rgb(var(--secondary-rgb));
+  /* Set border-color */
+  transform: translateY(-1px);
+  /* Set transform */
+}
+
+/* Close block */
+
+.project-view-icon {
+  /* Open selector block: .project-view-icon */
+  width: 16px;
+  /* Set width */
+  height: 16px;
+  /* Set height */
+  object-fit: contain;
+  /* Set object-fit */
+  border-radius: 3px;
+  /* Set border-radius */
+  flex-shrink: 0;
+  /* Set flex-shrink */
+}
+
+/* Close block */
+
+.dark .software-icon-dark-invert,
+/* CSS rule line */
+[data-theme="dark"] .software-icon-dark-invert {
+  /* Open selector block: [data-theme="dark"] .software-icon-dark-invert */
+  filter: invert(1);
+  /* Set filter */
+}
+
+/* Close block */
+
+/* Project detail route (/projects/[slug]) */
+.project-detail-back {
+  /* Open selector block: .project-detail-back */
+  display: inline-flex;
+  /* Set display */
+  align-items: center;
+  /* Set align-items */
+  gap: 8px;
+  /* Set gap */
+  margin-bottom: 24px;
+  /* Set margin-bottom */
+  font-size: 14px;
+  /* Set font-size */
+  font-weight: 500;
+  /* Set font-weight */
+  color: color-mix(in srgb, var(--foreground) 72%, transparent);
+  /* Set color */
+  transition: color 180ms ease;
+  /* Set transition */
+}
+
+/* Close block */
+
+.project-detail-back:hover {
+  /* Open selector block: .project-detail-back:hover */
+  color: rgb(var(--secondary-rgb));
+  /* Set color */
+}
+
+/* Close block */
+
+.project-detail-container {
+  /* Open selector block: .project-detail-container */
+  max-width: 1200px;
+  /* Set max-width */
+  margin: 0 auto;
+  /* Set margin */
+  padding: 36px 32px 84px;
+  /* Set padding */
+}
+
+/* Close block */
+
+.project-detail-title {
+  /* Open selector block: .project-detail-title */
+  margin: 0 0 28px;
+  /* Set margin */
+  font-size: clamp(32px, 5vw, 56px);
+  /* Set font-size */
+  font-weight: 700;
+  /* Set font-weight */
+  line-height: 1.06;
+  /* Set line-height */
+  letter-spacing: -0.04em;
+  /* Set letter-spacing */
+  overflow-wrap: break-word;
+  /* Set overflow-wrap */
+}
+
+/* Close block */
+
+.project-detail-cover {
+  /* Open selector block: .project-detail-cover */
+  width: 100%;
+  /* Set width */
+  border-radius: var(--radius);
+  /* Set border-radius */
+  border: 1px solid var(--border);
+  /* Set border */
+  overflow: hidden;
+  /* Set overflow */
+  background: var(--surface);
+  /* Set background */
+  margin-bottom: 44px;
+  /* Set margin-bottom */
+}
+
+/* Close block */
+
+.project-detail-cover img {
+  /* Open selector block: .project-detail-cover img */
+  display: block;
+  /* Set display */
+  width: 100%;
+  /* Set width */
+  height: auto;
+  /* Set height */
+  max-height: 680px;
+  /* Set max-height */
+  object-fit: cover;
+  /* Set object-fit */
+}
+
+/* Close block */
+
+.project-detail-grid {
+  /* Open selector block: .project-detail-grid */
+  display: grid;
+  /* Set display */
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  /* Set grid-template-columns */
+  gap: 48px;
+  /* Set gap */
+  align-items: start;
+  /* Set align-items */
+}
+
+/* Close block */
+
+.project-detail-main {
+  /* Open selector block: .project-detail-main */
+  min-width: 0;
+  /* Set min-width */
+  display: flex;
+  /* Set display */
+  flex-direction: column;
+  /* Set flex-direction */
+  gap: 40px;
+  /* Set gap */
+  text-align: left;
+  /* Set text-align */
+}
+
+/* Close block */
+
+.project-detail-section {
+  /* Open selector block: .project-detail-section */
+  min-width: 0;
+  /* Set min-width */
+}
+
+/* Close block */
+
+.project-detail-heading {
+  /* Open selector block: .project-detail-heading */
+  margin: 0 0 14px;
+  /* Set margin */
+  font-size: clamp(20px, 2.4vw, 26px);
+  /* Set font-size */
+  font-weight: 700;
+  /* Set font-weight */
+  line-height: 1.2;
+  /* Set line-height */
+  letter-spacing: -0.025em;
+  /* Set letter-spacing */
+  color: var(--foreground);
+  /* Set color */
+}
+
+/* Close block */
+
+.project-detail-copy {
+  /* Open selector block: .project-detail-copy */
+  margin: 0;
+  /* Set margin */
+  font-size: 16px;
+  /* Set font-size */
+  line-height: 1.78;
+  /* Set line-height */
+  color: color-mix(in srgb, var(--foreground) 76%, transparent);
+  /* Set color */
+  white-space: pre-line;
+  /* Set white-space */
+  overflow-wrap: break-word;
+  /* Set overflow-wrap */
+}
+
+/* Close block */
+
+.project-detail-media-grid {
+  /* Open selector block: .project-detail-media-grid */
+  display: grid;
+  /* Set display */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Set grid-template-columns */
+  gap: 16px;
+  /* Set gap */
+}
+
+/* Close block */
+
+.project-detail-media-item {
+  /* Open selector block: .project-detail-media-item */
+  display: block;
+  /* Set display */
+  width: 100%;
+  /* Set width */
+  height: auto;
+  /* Set height */
+  border-radius: 14px;
+  /* Set border-radius */
+  border: 1px solid var(--border);
+  /* Set border */
+  background: var(--surface);
+  /* Set background */
+  object-fit: cover;
+  /* Set object-fit */
+}
+
+/* Close block */
+
+.project-detail-sidebar {
+  /* Open selector block: .project-detail-sidebar */
+  position: sticky;
+  /* Set position */
+  top: 28px;
+  /* Set top */
+  text-align: left;
+  /* Set text-align */
+}
+
+/* Close block */
+
+.project-stack-heading {
+  /* Open selector block: .project-stack-heading */
+  margin: 0 0 16px;
+  /* Set margin */
+  font-size: 13px;
+  /* Set font-size */
+  font-weight: 700;
+  /* Set font-weight */
+  letter-spacing: 0.14em;
+  /* Set letter-spacing */
+  text-transform: uppercase;
+  /* Set text-transform */
+  line-height: 1.45;
+  /* Set line-height */
+  color: var(--foreground);
+  /* Set color */
+}
+
+/* Close block */
+
+.project-stack-list {
+  /* Open selector block: .project-stack-list */
+  display: flex;
+  /* Set display */
+  flex-wrap: wrap;
+  /* Set flex-wrap */
+  gap: 8px;
+  /* Set gap */
+}
+
+/* Close block */
+
+.project-stack-chip {
+  /* Open selector block: .project-stack-chip */
+  display: inline-flex;
+  /* Set display */
+  align-items: center;
+  /* Set align-items */
+  gap: 8px;
+  /* Set gap */
+  padding: 8px 12px;
+  /* Set padding */
+  border-radius: 8px;
+  /* Set border-radius */
+  border: 1px solid var(--border);
+  /* Set border */
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  /* Set background */
+  font-size: 13px;
+  /* Set font-size */
+  font-weight: 500;
+  /* Set font-weight */
+  line-height: 1.2;
+  /* Set line-height */
+  color: color-mix(in srgb, var(--foreground) 88%, transparent);
+  /* Set color */
+}
+
+/* Close block */
+
+.project-stack-icon {
+  /* Open selector block: .project-stack-icon */
+  width: 16px;
+  /* Set width */
+  height: 16px;
+  /* Set height */
+  object-fit: contain;
+  /* Set object-fit */
+  flex-shrink: 0;
+  /* Set flex-shrink */
+}
+
+/* Close block */
+
+.project-stack-empty {
+  /* Open selector block: .project-stack-empty */
+  margin: 0;
+  /* Set margin */
+  font-size: 14px;
+  /* Set font-size */
+  color: color-mix(in srgb, var(--foreground) 55%, transparent);
+  /* Set color */
+}
+
+/* Close block */
+
+@media (max-width: 900px) {
+
+  /* Responsive media query breakpoint */
+  .project-detail-container {
+    /* Open selector block: .project-detail-container */
+    padding: 24px 20px 64px;
+    /* Set padding */
+  }
+
+  /* Close block */
+
+  .project-detail-cover {
+    /* Open selector block: .project-detail-cover */
+    margin-bottom: 32px;
+    /* Set margin-bottom */
+  }
+
+  /* Close block */
+
+  .project-detail-grid {
+    /* Open selector block: .project-detail-grid */
+    grid-template-columns: 1fr;
+    /* Set grid-template-columns */
+    gap: 36px;
+    /* Set gap */
+  }
+
+  /* Close block */
+
+  .project-detail-sidebar {
+    /* Open selector block: .project-detail-sidebar */
+    position: static;
+    /* Set position */
+  }
+
+  /* Close block */
+}
+
+/* Close block */
+
+@media (max-width: 560px) {
+
+  /* Responsive media query breakpoint */
+  .project-detail-container {
+    /* Open selector block: .project-detail-container */
+    padding: 20px 16px 52px;
+    /* Set padding */
+  }
+
+  /* Close block */
+
+  .project-detail-title {
+    /* Open selector block: .project-detail-title */
+    margin-bottom: 20px;
+    /* Set margin-bottom */
+  }
+
+  /* Close block */
+
+  .project-detail-main {
+    /* Open selector block: .project-detail-main */
+    gap: 32px;
+    /* Set gap */
+  }
+
+  /* Close block */
+
+  .project-detail-copy {
+    /* Open selector block: .project-detail-copy */
+    font-size: 15px;
+    /* Set font-size */
+  }
+
+  /* Close block */
+
+  .project-detail-media-grid {
+    /* Open selector block: .project-detail-media-grid */
+    grid-template-columns: 1fr;
+    /* Set grid-template-columns */
+    gap: 12px;
+    /* Set gap */
+  }
+
+  /* Close block */
+}
+
+/* Close block */

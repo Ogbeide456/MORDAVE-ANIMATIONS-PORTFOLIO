@@ -1,32 +1,9 @@
-"use client";
+import { PortfolioContent } from "@/components/PortfolioContent"; // Import the main portfolio layout component
 
-import { useEffect, useState } from "react";
-import { PaintSplashLoader } from "@/components/PaintSplashLoader";
-import { PortfolioContent } from "@/components/PortfolioContent";
-
-export function SectionPageClient({ section }: { section: string }) {
-  const [loading, setLoading] = useState(true);
-  const [checkedNavigation, setCheckedNavigation] = useState(false);
-
-  useEffect(() => {
-    const cameFromNavigation = window.sessionStorage.getItem("mordave-navigation") === "true";
-    const timer = window.setTimeout(() => {
-      if (cameFromNavigation) {
-        window.sessionStorage.removeItem("mordave-navigation");
-        setLoading(false);
-      }
-      setCheckedNavigation(true);
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  if (!checkedNavigation) return null;
-
-  return loading ? (
-    <PaintSplashLoader onComplete={() => setLoading(false)} />
-  ) : (
-    <div className="page-enter">
-      <PortfolioContent initialSection={section} />
-    </div>
-  );
-}
+export function SectionPageClient({ section }: { section: string }) { // Export a wrapper that displays only one requested section
+  return ( // Return the JSX for the dedicated section page
+    <div className="page-enter"> {/* Wrap content with the page fade-in animation class */}
+      <PortfolioContent initialSection={section} singleSection /> {/* Render only this section with shared Navbar and Footer */}
+    </div> // Close the fade-in wrapper div
+  ); // End return statement
+} // End SectionPageClient component
