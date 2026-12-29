@@ -24,7 +24,7 @@ function buildUrlEntry(loc: string, changefreq: string, priority: string, lastmo
 } // End buildUrlEntry helper
 
 export async function GET() { // HTTP GET handler serving /sitemap.xml
-  const rawBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portfoliourl"; // Read site origin or placeholder fallback
+  const rawBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mordaveportfolio.netlify.app"; // Read site origin or Netlify URL fallback
   const baseUrl = rawBaseUrl.replace(/\/+$/, ""); // Strip any trailing slashes to avoid double slashes
 
   const entries: string[] = STATIC_ROUTES.map(({ path, changefreq, priority }) => // Build XML entries for static pages
